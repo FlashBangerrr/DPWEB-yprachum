@@ -15,96 +15,115 @@ const TRAINS = [
 ];
 
 const dateInput = document.getElementById("travelDate");
-dateInput.valueAsDate = new Date();
+if (dateInput && !dateInput.value) {
+  dateInput.valueAsDate = new Date();
+}
 
 const themeToggle = document.getElementById("themeToggle");
-themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  themeToggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
-});
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    themeToggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+  });
+}
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
-});
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+}
 
-document.getElementById("swapBtn").addEventListener("click", () => {
-  const origin = document.getElementById("origin");
-  const dest = document.getElementById("destination");
-  const temp = origin.value;
-  origin.value = dest.value;
-  dest.value = temp;
-});
+const swapBtn = document.getElementById("swapBtn");
+if (swapBtn) {
+  swapBtn.addEventListener("click", () => {
+    const origin = document.getElementById("origin");
+    const dest = document.getElementById("destination");
+    const temp = origin.value;
+    origin.value = dest.value;
+    dest.value = temp;
+  });
+}
+
+const resultsContainer = document.getElementById("trainResults");
 
 document.querySelectorAll(".pick-origin").forEach((btn) => {
   btn.addEventListener("click", () => {
+    const station = btn.dataset.station;
     const originSelect = document.getElementById("origin");
     const destSelect = document.getElementById("destination");
-    originSelect.value = btn.dataset.station;
+
+    originSelect.value = station;
     if (originSelect.value === destSelect.value) {
       destSelect.value = STATIONS.find((s) => s !== originSelect.value) || "สถานีชลบุรี";
+    }
+
+    if (resultsContainer) {
+      resultsContainer.innerHTML = `<p style="color:#1d4ed8;font-weight:600;">เลือกสถานีต้นทางเป็น "${station}" แล้ว กรุณากด "ค้นหาขบวนรถ"</p>`;
     }
     document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
   });
 });
 
-const resultsContainer = document.getElementById("trainResults");
 let currentBooking = null;
 let selectedSeats = [];
 
-document.getElementById("searchForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const origin = document.getElementById("origin").value;
-  const destination = document.getElementById("destination").value;
-  const passengers = parseInt(document.getElementById("passengers").value, 10);
+const searchForm = document.getElementById("searchForm");
+if (searchForm) {
+  searchForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const origin = document.getElementById("origin").value;
+    const destination = document.getElementById("destination").value;
+    const passengers = parseInt(document.getElementById("passengers").value, 10) || 1;
 
-  if (origin === destination) {
-    resultsContainer.innerHTML = `<p style="color:#ef4444;font-weight:600;">กรุณาเลือกสถานีต้นทางและปลายทางที่แตกต่างกัน</p>`;
-    return;
-  }
+    if (origin === destination) {
+      resultsContainer.innerHTML = `<p style="color:#ef4444;font-weight:600;">กรุณาเลือกสถานีต้นทางและปลายทางที่แตกต่างกัน</p>`;
+      return;
+    }
 
-  let matched = TRAINS.filter((t) => t.from === origin && t.to === destination);
-  if (matched.length === 0) {
-    const fromIdx = STATIONS.indexOf(origin);
-    const toIdx = STATIONS.indexOf(destination);
-    const stops = Math.max(1, Math.abs(toIdx - fromIdx));
-    matched = [
-      {
-        id: "EAST-101",
-        name: "ขบวนรถสายตะวันออก",
-        from: origin,
-        to: destination,
-        depart: "09:15",
-        arrive: `${String(9 + stops).padStart(2, "0")}:45`,
-        classType: "ชั้น 3 พัดลม",
-        price: stops * 15
-      }
-    ];
-  }
+    let matched = TRAINS.filter((t) => t.from === origin && t.to === destination);
+    if (matched.length === 0) {
+      const fromIdx = STATIONS.indexOf(origin);
+      const toIdx = STATIONS.indexOf(destination);
+      const stops = Math.max(1, Math.abs(toIdx - fromIdx));
+      matched = [
+        {
+          id: "EAST-101",
+          name: "ขบวนรถสายตะวันออก",
+          from: origin,
+          to: destination,
+          depart: "09:15",
+          arrive: `${String(9 + stops).padStart(2, "0")}:45`,
+          classType: "ชั้น 3 พัดลม",
+          price: stops * 15
+        }
+      ];
+    }
 
-  resultsContainer.innerHTML = matched
-    .map(
-      (train) => `
-      <div class="train-item">
-        <div class="train-info">
-          <h4>${train.name} (${train.from} ➔ ${train.to})</h4>
-          <div class="train-meta">ออก ${train.depart} น. • ถึง ${train.arrive} น. • ${train.classType}</div>
-        </div>
-        <div class="train-action">
-          <span class="price">${train.price.toLocaleString()} ฿ / ท่าน</span>
-          <button class="btn-primary open-seat-btn" data-id="${train.id}" data-name="${train.name}" data-from="${train.from}" data-to="${train.to}" data-depart="${train.depart}" data-price="${train.price}" data-pax="${passengers}">
-            เลือกที่นั่ง
-          </button>
-        </div>
-      </div>`
-    )
-    .join("");
+    resultsContainer.innerHTML = matched
+      .map(
+        (train) => `
+        <div class="train-item">
+          <div class="train-info">
+            <h4>${train.name} (${train.from} ➔ ${train.to})</h4>
+            <div class="train-meta">ออก ${train.depart} น. • ถึง ${train.arrive} น. • ${train.classType}</div>
+          </div>
+          <div class="train-action">
+            <span class="price">${train.price.toLocaleString()} ฿ / ท่าน</span>
+            <button type="button" class="btn-primary open-seat-btn" data-id="${train.id}" data-name="${train.name}" data-from="${train.from}" data-to="${train.to}" data-depart="${train.depart}" data-price="${train.price}" data-pax="${passengers}">
+              เลือกที่นั่ง
+            </button>
+          </div>
+        </div>`
+      )
+      .join("");
 
-  document.querySelectorAll(".open-seat-btn").forEach((btn) => {
-    btn.addEventListener("click", () => openSeatModal(btn.dataset));
+    document.querySelectorAll(".open-seat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openSeatModal(btn.dataset));
+    });
   });
-});
+}
 
 const seatModal = document.getElementById("seatModal");
 const seatGrid = document.getElementById("seatGrid");
@@ -118,7 +137,7 @@ function openSeatModal(data) {
     depart: data.depart,
     price: parseInt(data.price, 10),
     pax: parseInt(data.pax, 10),
-    date: dateInput.value
+    date: dateInput ? dateInput.value : ""
   };
   selectedSeats = [];
 
@@ -171,32 +190,37 @@ function updateSeatSummary() {
   confirmBookingBtn.disabled = selectedSeats.length !== currentBooking.pax;
 }
 
-document.getElementById("closeModal").addEventListener("click", () => {
-  seatModal.classList.add("hidden");
-});
+const closeModalBtn = document.getElementById("closeModal");
+if (closeModalBtn) {
+  closeModalBtn.addEventListener("click", () => {
+    seatModal.classList.add("hidden");
+  });
+}
 
-confirmBookingBtn.addEventListener("click", () => {
-  const total = currentBooking.price * currentBooking.pax;
-  const bookingRef = "ER-" + Math.floor(100000 + Math.random() * 900000);
-  const ticketBox = document.getElementById("ticketDisplay");
+if (confirmBookingBtn) {
+  confirmBookingBtn.addEventListener("click", () => {
+    const total = currentBooking.price * currentBooking.pax;
+    const bookingRef = "ER-" + Math.floor(100000 + Math.random() * 900000);
+    const ticketBox = document.getElementById("ticketDisplay");
 
-  ticketBox.classList.remove("empty");
-  ticketBox.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:0.75rem;">
-      <strong style="font-size:1.2rem;color:var(--primary);">🚆 บัตรโดยสารอิเล็กทรอนิกส์</strong>
-      <span style="font-family:monospace;font-weight:700;">รหัสอ้างอิง: ${bookingRef}</span>
-    </div>
-    <div class="ticket-grid">
-      <div><strong>ขบวนรถ:</strong> ${currentBooking.name}</div>
-      <div><strong>วันที่เดินทาง:</strong> ${currentBooking.date}</div>
-      <div><strong>ต้นทาง:</strong> ${currentBooking.from}</div>
-      <div><strong>ปลายทาง:</strong> ${currentBooking.to}</div>
-      <div><strong>เวลาออก:</strong> ${currentBooking.depart} น.</div>
-      <div><strong>ที่นั่ง:</strong> ${selectedSeats.join(", ")} (${currentBooking.pax} ท่าน)</div>
-      <div style="grid-column:1 / -1;font-size:1.1rem;color:var(--primary);"><strong>ยอดชำระรวม:</strong> ${total.toLocaleString()} บาท (ยืนยันแล้ว)</div>
-    </div>
-  `;
+    ticketBox.classList.remove("empty");
+    ticketBox.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:0.75rem;">
+        <strong style="font-size:1.2rem;color:var(--primary);">🚆 บัตรโดยสารอิเล็กทรอนิกส์</strong>
+        <span style="font-family:monospace;font-weight:700;">รหัสอ้างอิง: ${bookingRef}</span>
+      </div>
+      <div class="ticket-grid">
+        <div><strong>ขบวนรถ:</strong> ${currentBooking.name}</div>
+        <div><strong>วันที่เดินทาง:</strong> ${currentBooking.date}</div>
+        <div><strong>ต้นทาง:</strong> ${currentBooking.from}</div>
+        <div><strong>ปลายทาง:</strong> ${currentBooking.to}</div>
+        <div><strong>เวลาออก:</strong> ${currentBooking.depart} น.</div>
+        <div><strong>ที่นั่ง:</strong> ${selectedSeats.join(", ")} (${currentBooking.pax} ท่าน)</div>
+        <div style="grid-column:1 / -1;font-size:1.1rem;color:var(--primary);"><strong>ยอดชำระรวม:</strong> ${total.toLocaleString()} บาท (ยืนยันแล้ว)</div>
+      </div>
+    `;
 
-  seatModal.classList.add("hidden");
-  document.getElementById("my-ticket").scrollIntoView({ behavior: "smooth" });
-});
+    seatModal.classList.add("hidden");
+    document.getElementById("my-ticket").scrollIntoView({ behavior: "smooth" });
+  });
+}
