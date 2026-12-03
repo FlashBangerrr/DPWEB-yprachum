@@ -1,4 +1,3 @@
-cat << 'EOF' > script.js
 const STATIONS = [
   "สถานีหัวลำโพง",
   "สถานีพระจอมเกล้า",
@@ -201,4 +200,3 @@ confirmBookingBtn.addEventListener("click", () => {
   seatModal.classList.add("hidden");
   document.getElementById("my-ticket").scrollIntoView({ behavior: "smooth" });
 });
-EOF
