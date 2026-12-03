@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EastRail — จองตั๋วรถไฟสายตะวันออก</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="logo">🚆 EastRail สายตะวันออก</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#booking">จองตั๋ว</a>
+        <a href="#stations">สถานี & เส้นทาง</a>
+        <a href="#info">ข้อมูลการเดินทาง</a>
+        <a href="#my-ticket">ตั๋วของฉัน</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-icon" aria-label="สลับโหมดมืด/สว่าง">🌙</button>
+        <button id="menuToggle" class="btn-icon mobile-only" aria-label="เปิดเมนู">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h1>จองตั๋วรถไฟสายตะวันออก</h1>
+      <p>สถานีหัวลำโพง • สถานีพระจอมเกล้า • สถานีชุมทางฉะเชิงเทรา • สถานีชลบุรี</p>
+    </div>
+
+    <div id="booking" class="booking-card">
+      <h2>ค้นหาขบวนรถสายตะวันออก</h2>
+      <form id="searchForm" class="booking-form">
+        <div class="form-group">
+          <label for="origin">สถานีต้นทาง</label>
+          <select id="origin" required>
+            <option value="สถานีหัวลำโพง">สถานีหัวลำโพง</option>
+            <option value="สถานีพระจอมเกล้า">สถานีพระจอมเกล้า</option>
+            <option value="สถานีชุมทางฉะเชิงเทรา">สถานีชุมทางฉะเชิงเทรา</option>
+            <option value="สถานีชลบุรี">สถานีชลบุรี</option>
+          </select>
+        </div>
+
+        <button type="button" id="swapBtn" class="btn-swap" title="สลับสถานี">⇄</button>
+
+        <div class="form-group">
+          <label for="destination">สถานีปลายทาง</label>
+          <select id="destination" required>
+            <option value="สถานีชลบุรี">สถานีชลบุรี</option>
+            <option value="สถานีชุมทางฉะเชิงเทรา">สถานีชุมทางฉะเชิงเทรา</option>
+            <option value="สถานีพระจอมเกล้า">สถานีพระจอมเกล้า</option>
+            <option value="สถานีหัวลำโพง">สถานีหัวลำโพง</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="travelDate">วันที่เดินทาง</label>
+          <input type="date" id="travelDate" required />
+        </div>
+
+        <div class="form-group">
+          <label for="passengers">จำนวนผู้โดยสาร</label>
+          <select id="passengers">
+            <option value="1">1 ท่าน</option>
+            <option value="2">2 ท่าน</option>
+            <option value="3">3 ท่าน</option>
+            <option value="4">4 ท่าน</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">ค้นหาขบวนรถ</button>
+      </form>
+
+      <div id="trainResults" class="results-container"></div>
+    </div>
+  </section>
+
+  <section id="stations" class="section">
+    <div class="container">
+      <h2 class="section-title">สถานีหลักบนเส้นทางสายตะวันออก</h2>
+      <p class="section-subtitle">คลิกปุ่มเพื่อเลือกสถานีต้นทางในฟอร์มจองตั๋วทันที</p>
+
+      <div class="grid-4">
+        <article class="card">
+          <img src="images/hua-lamphong.jpg" alt="สถานีหัวลำโพง" class="station-img" />
+          <div class="card-badge">กรุงเทพฯ</div>
+          <h3>สถานีหัวลำโพง</h3>
+          <p>จุดเริ่มต้นและปลายทางสายตะวันออกใจกลางกรุงเทพมหานคร</p>
+          <button type="button" class="btn-outline pick-origin" data-station="สถานีหัวลำโพง">เลือกเป็นต้นทาง</button>
+        </article>
+
+        <article class="card">
+          <img src="images/king-mongkut.jpg" alt="สถานีพระจอมเกล้า" class="station-img" />
+          <div class="card-badge">ลาดกระบัง</div>
+          <h3>สถานีพระจอมเกล้า</h3>
+          <p>จุดขึ้น-ลงรถไฟสายตะวันออกย่านลาดกระบัง สะดวกต่อการเดินทางเข้าออกเมือง</p>
+          <button type="button" class="btn-outline pick-origin" data-station="สถานีพระจอมเกล้า">เลือกเป็นต้นทาง</button>
+        </article>
+
+        <article class="card">
+          <img src="images/chachoengsao.jpg" alt="สถานีชุมทางฉะเชิงเทรา" class="station-img" />
+          <div class="card-badge">ฉะเชิงเทรา</div>
+          <h3>สถานีชุมทางฉะเชิงเทรา</h3>
+          <p>สถานีชุมทางสำคัญของภาคตะวันออก เชื่อมต่อรถไฟสายตะวันออกหลายเส้นทาง</p>
+          <button type="button" class="btn-outline pick-origin" data-station="สถานีชุมทางฉะเชิงเทรา">เลือกเป็นต้นทาง</button>
+        </article>
+
+        <article class="card">
+          <img src="images/chonburi.jpg" alt="สถานีชลบุรี" class="station-img" />
+          <div class="card-badge">ชลบุรี</div>
+          <h3>สถานีชลบุรี</h3>
+          <p>สถานีปลายทางยอดนิยมในจังหวัดชลบุรี ใกล้ตัวเมืองและแหล่งท่องเที่ยว</p>
+          <button type="button" class="btn-outline pick-origin" data-station="สถานีชลบุรี">เลือกเป็นต้นทาง</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="info" class="section alt-bg">
+    <div class="container">
+      <h2 class="section-title">ข้อมูลการเดินทางสายตะวันออก</h2>
+      <p class="section-subtitle">เตรียมตัวก่อนขึ้นขบวนรถไฟสายตะวันออก</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>ตรวจสอบเวลารถออก</h3>
+          <p>เดินทางถึงสถานีก่อนเวลารถออกอย่างน้อย 20–30 นาที และตรวจสอบชานชาลาให้ถูกต้อง</p>
+        </div>
+        <div class="card">
+          <h3>เลือกที่นั่งก่อนยืนยัน</h3>
+          <p>เลือกที่นั่งที่ต้องการในหน้าต่างเลือกที่นั่ง โดยจำนวนที่นั่งต้องตรงกับผู้โดยสาร</p>
+        </div>
+        <div class="card">
+          <h3>รับบัตรโดยสาร E-Ticket</h3>
+          <p>หลังกดยืนยันการจอง ระบบจะแสดงรหัสอ้างอิงและรายละเอียดตั๋วในส่วน "ตั๋วของฉัน"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="my-ticket" class="section">
+    <div class="container">
+      <h2 class="section-title">ตั๋วของฉัน (E-Ticket)</h2>
+      <div id="ticketDisplay" class="ticket-box empty">
+        ยังไม่มีรายการจอง — เลือกสถานีต้นทาง ปลายทาง และกด "ค้นหาขบวนรถ" เพื่อจองตั๋ว
+      </div>
+    </div>
+  </section>
+
+  <div id="seatModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTrainTitle">เลือกที่นั่ง</h3>
+        <button id="closeModal" class="btn-icon">✕</button>
+      </div>
+      <p id="modalTrainSub" class="modal-sub"></p>
+      <div class="seat-legend">
+        <span><i class="box available"></i> ว่าง</span>
+        <span><i class="box selected"></i> ที่เลือก</span>
+        <span><i class="box occupied"></i> จองแล้ว</span>
+      </div>
+      <div id="seatGrid" class="seat-grid"></div>
+      <div class="modal-footer">
+        <div id="seatSummary">เลือกที่นั่ง: 0 / 1 ที่นั่ง</div>
+        <button id="confirmBookingBtn" class="btn-primary" disabled>ยืนยันการจอง</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; yprachum 2026 — EastRail Eastern Line Booking</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
